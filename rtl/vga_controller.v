@@ -49,10 +49,12 @@ module vga_controller(input clk,
         end
 
     end
+    end
+    
 
 
-    assign hsync = (x_temp<(H_ACTIVE+H_FP))|(x_temp>(H_ACTIVE+H_FP+H_SYNC));
-    assign vsync = (y_temp<(V_ACTIVE+V_FP))|(y_temp>(V_ACTIVE+V_FP+V_SYNC));
+    assign hsync = (x_temp<(H_ACTIVE+H_FP))|(x_temp>=(H_ACTIVE+H_FP+H_SYNC));
+    assign vsync = (y_temp<(V_ACTIVE+V_FP))|(y_temp>=(V_ACTIVE+V_FP+V_SYNC));
 
     assign active = (x_temp<H_ACTIVE)&(y_temp<V_ACTIVE);
 

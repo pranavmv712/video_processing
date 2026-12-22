@@ -1,0 +1,172 @@
+$date
+	Tue Dec 22 21:33:40 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_frame_buffer $end
+$var wire 16 ! read_data [15:0] $end
+$var reg 1 " cam_pclk $end
+$var reg 1 # clk_25 $end
+$var reg 19 $ read_addr [18:0] $end
+$var reg 1 % reset $end
+$var reg 19 & write_addr [18:0] $end
+$var reg 16 ' write_data [15:0] $end
+$var reg 1 ( write_enable $end
+$scope module uut $end
+$var wire 1 ) cam_pclk $end
+$var wire 1 * clk_25 $end
+$var wire 19 + pix_addr [18:0] $end
+$var wire 16 , pix_data [15:0] $end
+$var wire 19 - read_addr [18:0] $end
+$var wire 1 . reset $end
+$var wire 16 / vga_data [15:0] $end
+$var wire 1 0 write_enable $end
+$var reg 16 1 vga_data_temp [15:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx 1
+10
+bx /
+1.
+bx -
+bx ,
+bx +
+0*
+0)
+1(
+bx '
+bx &
+1%
+bx $
+0#
+0"
+bx !
+$end
+#10000
+b100000001 '
+b100000001 ,
+b0 &
+b0 +
+1"
+1)
+#20000
+0"
+0)
+1#
+1*
+#30000
+1"
+1)
+#40000
+0"
+0)
+0#
+0*
+b1000100000001 '
+b1000100000001 ,
+b1 &
+b1 +
+b0 $
+b0 -
+#50000
+1"
+1)
+#60000
+b1000100000001 1
+b1000100000001 !
+b1000100000001 /
+0"
+0)
+1#
+1*
+b1 $
+b1 -
+#70000
+1"
+1)
+b1010101010101010 '
+b1010101010101010 ,
+b10 &
+b10 +
+#80000
+0"
+0)
+0#
+0*
+#90000
+1"
+1)
+b10 $
+b10 -
+#100000
+b1010101010101010 1
+b1010101010101010 !
+b1010101010101010 /
+0"
+0)
+1#
+1*
+b1111111111111111 '
+b1111111111111111 ,
+b11 &
+b11 +
+#110000
+1"
+1)
+#120000
+0"
+0)
+0#
+0*
+b11 $
+b11 -
+#130000
+1"
+1)
+#140000
+b1111111111111111 1
+b1111111111111111 !
+b1111111111111111 /
+0"
+0)
+1#
+1*
+#150000
+1"
+1)
+#160000
+0"
+0)
+0#
+0*
+#170000
+1"
+1)
+#180000
+0"
+0)
+1#
+1*
+#190000
+1"
+1)
+#200000
+0"
+0)
+0#
+0*
+#210000
+1"
+1)
+#220000
+0"
+0)
+1#
+1*

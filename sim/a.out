@@ -4,146 +4,148 @@
 :vpi_module "system";
 :vpi_module "v2005_math";
 :vpi_module "va_math";
-S_0125CBA8 .scope module, "tb_vga_controller" "tb_vga_controller" 2 4;
+S_01197FB0 .scope module, "tb_frame_buffer" "tb_frame_buffer" 2 4;
  .timescale -9 -12;
-v01170210_0 .net "active", 0 0, L_011992F0; 1 drivers
-v01170268_0 .var "clk", 0 0;
-v011708F0_0 .net "hsync", 0 0, L_01198E90; 1 drivers
-v011709F8_0 .var "reset", 0 0;
-v01170A50_0 .net "vsync", 0 0, L_01198D40; 1 drivers
-v01170AA8_0 .net "x", 9 0, L_0125AB48; 1 drivers
-v01170B00_0 .net "y", 9 0, L_0125A9C0; 1 drivers
-S_0125D7E0 .scope module, "uut" "vga_controller" 2 11, 3 1, S_0125CBA8;
+v011F52B8_0 .var "cam_pclk", 0 0;
+v011F50A8_0 .var "clk_25", 0 0;
+v011F4C30_0 .var "read_addr", 18 0;
+v011F4CE0_0 .net "read_data", 15 0, v011D3B00_0; 1 drivers
+v011F4DE8_0 .var "reset", 0 0;
+v011F4D90_0 .var "write_addr", 18 0;
+v011F4C88_0 .var "write_data", 15 0;
+v011F4D38_0 .var "write_enable", 0 0;
+S_01198500 .scope module, "uut" "frame_buffer" 2 11, 3 1, S_01197FB0;
  .timescale -9 -12;
-P_01171D3C .param/l "H_ACTIVE" 3 13, +C4<01010000000>;
-P_01171D50 .param/l "H_BP" 3 15, +C4<0110000>;
-P_01171D64 .param/l "H_FP" 3 14, +C4<010000>;
-P_01171D78 .param/l "H_SYNC" 3 16, +C4<01100000>;
-P_01171D8C .param/l "H_TOTAL" 3 12, +C4<01100100000>;
-P_01171DA0 .param/l "V_ACTIVE" 3 19, +C4<0111100000>;
-P_01171DB4 .param/l "V_BP" 3 21, +C4<0100001>;
-P_01171DC8 .param/l "V_FP" 3 20, +C4<01010>;
-P_01171DDC .param/l "V_SYNC" 3 22, +C4<010>;
-P_01171DF0 .param/l "V_TOTAL" 3 18, +C4<01000001101>;
-L_0125AB48 .functor BUFZ 10, v011709A0_0, C4<0000000000>, C4<0000000000>, C4<0000000000>;
-L_0125A9C0 .functor BUFZ 10, v01170318_0, C4<0000000000>, C4<0000000000>, C4<0000000000>;
-L_01198E90 .functor OR 1, L_01170108, L_01170790, C4<0>, C4<0>;
-L_01198D40 .functor OR 1, L_011701B8, L_01170370, C4<0>, C4<0>;
-L_011992F0 .functor AND 1, L_01170580, L_011707E8, C4<1>, C4<1>;
-v0125C160_0 .net *"_s10", 0 0, L_01170108; 1 drivers
-v0125C1B8_0 .net *"_s12", 13 0, L_01170840; 1 drivers
-v0125C210_0 .net *"_s15", 3 0, C4<0000>; 1 drivers
-v0125C580_0 .net *"_s16", 13 0, C4<00001011110000>; 1 drivers
-v0125C528_0 .net *"_s18", 0 0, L_01170790; 1 drivers
-v0125C420_0 .net *"_s22", 11 0, L_01170478; 1 drivers
-v0125C268_0 .net *"_s25", 1 0, C4<00>; 1 drivers
-v0125C5D8_0 .net *"_s26", 11 0, C4<000111101010>; 1 drivers
-v0125C370_0 .net *"_s28", 0 0, L_011701B8; 1 drivers
-v0125C688_0 .net *"_s30", 12 0, L_011702C0; 1 drivers
-v01170C08_0 .net *"_s33", 2 0, C4<000>; 1 drivers
-v01170D68_0 .net *"_s34", 12 0, C4<0000111101100>; 1 drivers
-v01170E70_0 .net *"_s36", 0 0, L_01170370; 1 drivers
-v01170F20_0 .net *"_s4", 12 0, L_011703C8; 1 drivers
-v01170F78_0 .net *"_s40", 11 0, L_011704D0; 1 drivers
-v01170FD0_0 .net *"_s43", 1 0, C4<00>; 1 drivers
-v01171028_0 .net *"_s44", 11 0, C4<001010000000>; 1 drivers
-v01170CB8_0 .net *"_s46", 0 0, L_01170580; 1 drivers
-v01171080_0 .net *"_s48", 10 0, L_011706E0; 1 drivers
-v01170D10_0 .net *"_s51", 0 0, C4<0>; 1 drivers
-v01170DC0_0 .net *"_s52", 10 0, C4<00111100000>; 1 drivers
-v01170EC8_0 .net *"_s54", 0 0, L_011707E8; 1 drivers
-v01170C60_0 .net *"_s7", 2 0, C4<000>; 1 drivers
-v01170E18_0 .net *"_s8", 12 0, C4<0001010010000>; 1 drivers
-v01170948_0 .alias "active", 0 0, v01170210_0;
-v01170420_0 .net "clk", 0 0, v01170268_0; 1 drivers
-v01170160_0 .alias "hsync", 0 0, v011708F0_0;
-v01170898_0 .net "reset", 0 0, v011709F8_0; 1 drivers
-v01170528_0 .alias "vsync", 0 0, v01170A50_0;
-v01170BB0_0 .alias "x", 9 0, v01170AA8_0;
-v011709A0_0 .var "x_temp", 9 0;
-v01170738_0 .alias "y", 9 0, v01170B00_0;
-v01170318_0 .var "y_temp", 9 0;
-E_01162808/0 .event negedge, v01170898_0;
-E_01162808/1 .event posedge, v01170420_0;
-E_01162808 .event/or E_01162808/0, E_01162808/1;
-L_011703C8 .concat [ 10 3 0 0], v011709A0_0, C4<000>;
-L_01170108 .cmp/gt 13, C4<0001010010000>, L_011703C8;
-L_01170840 .concat [ 10 4 0 0], v011709A0_0, C4<0000>;
-L_01170790 .cmp/ge 14, L_01170840, C4<00001011110000>;
-L_01170478 .concat [ 10 2 0 0], v01170318_0, C4<00>;
-L_011701B8 .cmp/gt 12, C4<000111101010>, L_01170478;
-L_011702C0 .concat [ 10 3 0 0], v01170318_0, C4<000>;
-L_01170370 .cmp/ge 13, L_011702C0, C4<0000111101100>;
-L_011704D0 .concat [ 10 2 0 0], v011709A0_0, C4<00>;
-L_01170580 .cmp/gt 12, C4<001010000000>, L_011704D0;
-L_011706E0 .concat [ 10 1 0 0], v01170318_0, C4<0>;
-L_011707E8 .cmp/gt 11, C4<00111100000>, L_011706E0;
-    .scope S_0125D7E0;
+P_011D3BAC .param/l "ADDR" 3 3, +C4<00000000000000000000000000010011>;
+P_011D3BC0 .param/l "DATA_WIDTH" 3 4, +C4<010000>;
+P_011D3BD4 .param/l "IMAGE_HEIGHT" 3 2, +C4<0111100000>;
+P_011D3BE8 .param/l "IMAGE_WIDTH" 3 1, +C4<01010000000>;
+v0119EB50_0 .net "cam_pclk", 0 0, v011F52B8_0; 1 drivers
+v011915F8_0 .net "clk_25", 0 0, v011F50A8_0; 1 drivers
+v01191650 .array "mem", 307199 0, 15 0;
+v011916A8_0 .net "pix_addr", 18 0, v011F4D90_0; 1 drivers
+v011D39A0_0 .net "pix_data", 15 0, v011F4C88_0; 1 drivers
+v011D39F8_0 .net "read_addr", 18 0, v011F4C30_0; 1 drivers
+v011D3A50_0 .net "reset", 0 0, v011F4DE8_0; 1 drivers
+v011D3AA8_0 .alias "vga_data", 15 0, v011F4CE0_0;
+v011D3B00_0 .var "vga_data_temp", 15 0;
+v0119B368_0 .net "write_enable", 0 0, v011F4D38_0; 1 drivers
+E_0119E200/0 .event negedge, v011D3A50_0;
+E_0119E200/1 .event posedge, v011915F8_0;
+E_0119E200 .event/or E_0119E200/0, E_0119E200/1;
+E_0119E460 .event posedge, v0119EB50_0;
+    .scope S_01198500;
 T_0 ;
-    %wait E_01162808;
-    %load/v 8, v01170898_0, 1;
-    %inv 8, 1;
+    %wait E_0119E460;
+    %load/v 8, v0119B368_0, 1;
     %jmp/0xz  T_0.0, 8;
-    %ix/load 0, 10, 0;
-    %assign/v0 v011709A0_0, 0, 0;
-    %ix/load 0, 10, 0;
-    %assign/v0 v01170318_0, 0, 0;
-    %jmp T_0.1;
+    %load/v 8, v011D39A0_0, 16;
+    %ix/getv 3, v011916A8_0;
+    %jmp/1 t_0, 4;
+    %ix/load 0, 16, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v01191650, 0, 8;
+t_0 ;
 T_0.0 ;
-    %load/v 8, v011709A0_0, 10;
-    %mov 18, 0, 3;
-   %cmpi/u 8, 799, 13;
-    %jmp/0xz  T_0.2, 5;
-    %ix/load 0, 1, 0;
-    %load/vp0 8, v011709A0_0, 10;
-    %ix/load 0, 10, 0;
-    %assign/v0 v011709A0_0, 0, 8;
-    %jmp T_0.3;
-T_0.2 ;
-    %ix/load 0, 10, 0;
-    %assign/v0 v011709A0_0, 0, 0;
-    %load/v 8, v01170318_0, 10;
-    %mov 18, 0, 3;
-   %cmpi/u 8, 524, 13;
-    %jmp/0xz  T_0.4, 5;
-    %ix/load 0, 1, 0;
-    %load/vp0 8, v01170318_0, 10;
-    %ix/load 0, 10, 0;
-    %assign/v0 v01170318_0, 0, 8;
-    %jmp T_0.5;
-T_0.4 ;
-    %ix/load 0, 10, 0;
-    %assign/v0 v01170318_0, 0, 0;
-T_0.5 ;
-T_0.3 ;
-T_0.1 ;
     %jmp T_0;
     .thread T_0;
-    .scope S_0125CBA8;
+    .scope S_01198500;
 T_1 ;
-    %vpi_call 2 17 "$dumpfile", "vga_cont.vcd";
-    %vpi_call 2 18 "$dumpvars", 1'sb0;
-    %set/v v01170268_0, 0, 1;
-    %set/v v011709F8_0, 1, 1;
-    %delay 10000, 0;
-    %set/v v011709F8_0, 0, 1;
-    %delay 10000, 0;
-    %set/v v011709F8_0, 1, 1;
-    %delay 840010000, 0;
-    %vpi_call 2 30 "$finish";
-    %end;
-    .thread T_1;
-    .scope S_0125CBA8;
-T_2 ;
-    %delay 1000, 0;
-    %load/v 8, v01170268_0, 1;
+    %wait E_0119E200;
+    %load/v 8, v011D3A50_0, 1;
     %inv 8, 1;
-    %set/v v01170268_0, 8, 1;
-    %jmp T_2;
+    %jmp/0xz  T_1.0, 8;
+    %ix/load 0, 16, 0;
+    %assign/v0 v011D3B00_0, 0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %ix/getv 3, v011D39F8_0;
+    %load/av 8, v01191650, 16;
+    %ix/load 0, 16, 0;
+    %assign/v0 v011D3B00_0, 0, 8;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_01197FB0;
+T_2 ;
+    %set/v v011F4D38_0, 1, 1;
+    %end;
     .thread T_2;
+    .scope S_01197FB0;
+T_3 ;
+    %vpi_call 2 25 "$dumpfile", "frame_buffer.vcd";
+    %vpi_call 2 26 "$dumpvars", 1'sb0;
+    %end;
+    .thread T_3;
+    .scope S_01197FB0;
+T_4 ;
+    %set/v v011F52B8_0, 0, 1;
+T_4.0 ;
+    %delay 10000, 0;
+    %load/v 8, v011F52B8_0, 1;
+    %inv 8, 1;
+    %set/v v011F52B8_0, 8, 1;
+    %jmp T_4.0;
+    %end;
+    .thread T_4;
+    .scope S_01197FB0;
+T_5 ;
+    %set/v v011F50A8_0, 0, 1;
+T_5.0 ;
+    %delay 20000, 0;
+    %load/v 8, v011F50A8_0, 1;
+    %inv 8, 1;
+    %set/v v011F50A8_0, 8, 1;
+    %jmp T_5.0;
+    %end;
+    .thread T_5;
+    .scope S_01197FB0;
+T_6 ;
+    %set/v v011F4DE8_0, 1, 1;
+    %end;
+    .thread T_6;
+    .scope S_01197FB0;
+T_7 ;
+    %delay 10000, 0;
+    %set/v v011F4D90_0, 0, 19;
+    %movi 8, 257, 16;
+    %set/v v011F4C88_0, 8, 16;
+    %delay 30000, 0;
+    %movi 8, 1, 19;
+    %set/v v011F4D90_0, 8, 19;
+    %movi 8, 4353, 16;
+    %set/v v011F4C88_0, 8, 16;
+    %delay 30000, 0;
+    %movi 8, 2, 19;
+    %set/v v011F4D90_0, 8, 19;
+    %movi 8, 43690, 16;
+    %set/v v011F4C88_0, 8, 16;
+    %delay 30000, 0;
+    %movi 8, 3, 19;
+    %set/v v011F4D90_0, 8, 19;
+    %set/v v011F4C88_0, 1, 16;
+    %end;
+    .thread T_7;
+    .scope S_01197FB0;
+T_8 ;
+    %delay 40000, 0;
+    %set/v v011F4C30_0, 0, 19;
+    %delay 20000, 0;
+    %movi 8, 1, 19;
+    %set/v v011F4C30_0, 8, 19;
+    %delay 30000, 0;
+    %movi 8, 2, 19;
+    %set/v v011F4C30_0, 8, 19;
+    %delay 30000, 0;
+    %movi 8, 3, 19;
+    %set/v v011F4C30_0, 8, 19;
+    %delay 100000, 0;
+    %vpi_call 2 82 "$finish";
+    %end;
+    .thread T_8;
 # The file index is used to find the file name in the following table.
 :file_names 4;
     "N/A";
     "<interactive>";
-    ".\tb_vga_controller.v";
-    "..\rtl\vga_controller.v";
+    ".\tb_frame_buffer.v";
+    "..\rtl\frame_buffer.v";

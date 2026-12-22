@@ -10,3 +10,8 @@ The vga_controller module generates the timing signals for the VGA output of the
 
 https://faculty-web.msoe.edu/johnsontimoj/EE3921/files3921/vga_basics.pdf
 
+
+For the purpose of writing the incoming data from camera and reading it, we can make use of the M10K embedded memory in the DE10 cyclone V SoC FPGA. The board have 5716Kbits of embedded memory. For the project purpose we need 640x480 = 307200bits of memory.
+
+The frame_module helps for storing the data coming from the camera into the FPGA embedded memory and give it as output to the VGA.
+

@@ -4,7 +4,9 @@ module vga_controller(input clk,
                       output vsync,
                       output [9:0] x,
                       output [9:0] y,
-                      output active );
+                      output active,
+                      output h_blank,
+                      output v_blank );
 
 
     // values are given based on standard vga timings
@@ -22,8 +24,24 @@ module vga_controller(input clk,
     localparam V_SYNC = 2;
 
     reg [9:0] x_temp, y_temp;
+    // reg active_temp, hb_temp, vb_temp;
+    // assign active =  active_temp;
+    // assign h_blank = hb_temp;
+    // assign v_blank = vb_temp;
     assign x = x_temp;
     assign y = y_temp;
+
+
+    assign hsync = (x_temp<(H_ACTIVE+H_FP))|(x_temp>=(H_ACTIVE+H_FP+H_SYNC));
+    assign vsync = (y_temp<(V_ACTIVE+V_FP))|(y_temp>=(V_ACTIVE+V_FP+V_SYNC));
+
+    assign active = (x_temp<H_ACTIVE)&(y_temp<V_ACTIVE);
+
+    //horizontal blank and vertical blank are active during the 
+    //..period where T = Tfp+Tbp+Tsync
+
+    assign h_blank = x>=H_ACTIVE;
+    assign v_blank = y>=V_ACTIVE;
 
     //need to calculate the pixel position based on the clock signal
     //to count till 680 need 10 bits
@@ -53,10 +71,7 @@ module vga_controller(input clk,
     
 
 
-    assign hsync = (x_temp<(H_ACTIVE+H_FP))|(x_temp>=(H_ACTIVE+H_FP+H_SYNC));
-    assign vsync = (y_temp<(V_ACTIVE+V_FP))|(y_temp>=(V_ACTIVE+V_FP+V_SYNC));
 
-    assign active = (x_temp<H_ACTIVE)&(y_temp<V_ACTIVE);
 
 
 

@@ -1,4 +1,4 @@
-module pixel_reader#()(input clk_25,
+module pixel_reader(input clk_25,
                        input reset,
                        input [9:0] x_cord,
                        input [9:0] y_cord,
